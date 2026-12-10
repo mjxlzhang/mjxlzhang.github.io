@@ -847,6 +847,151 @@ button { font: inherit; }
 .legal-content a { color: var(--cyan); }
 
 /* ============================================================
+   PRODUCT MODULE V2
+   ============================================================ */
+.products { background: #0A0A0A; }
+.products .product-index,
+.products .product-more { color: #0A84FF; }
+.products .product-category {
+  border-color: rgba(10, 132, 255, .4);
+  color: #8FC4FF;
+}
+.products .product-tags span { border-color: rgba(10, 132, 255, .18); }
+.products .product-card {
+  background: linear-gradient(160deg, #141414, #0D0D0D);
+}
+.products .product-card:hover {
+  border-color: rgba(10, 132, 255, .45);
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 40px rgba(10,132,255,.14);
+}
+
+.product-detail { background: #0A0A0A; }
+.product-page {
+  padding: calc(var(--header-h) + 66px) 0 96px;
+  background:
+    radial-gradient(60% 42% at 50% 0%, rgba(10,132,255,.14), transparent 70%),
+    #0A0A0A;
+}
+.product-hero {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+.product-big-icon {
+  width: 112px; height: 112px;
+  margin: 0 auto 26px;
+  display: grid; place-items: center;
+  border-radius: 26px;
+  font-size: 54px;
+  background: linear-gradient(145deg, rgba(10,132,255,.26), rgba(10,132,255,.05));
+  border: 1px solid rgba(10,132,255,.4);
+  box-shadow: 0 20px 60px rgba(10,132,255,.18);
+}
+.product-status {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px; letter-spacing: .12em;
+}
+.product-status.available {
+  color: #8FC4FF;
+  background: rgba(10,132,255,.14);
+  border: 1px solid rgba(10,132,255,.35);
+}
+.product-status.soon {
+  color: #6B7280;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+}
+.product-hero h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: .01em;
+  color: #F5F8FF;
+}
+.product-subtitle {
+  margin: 0 0 32px;
+  font-size: clamp(15px, 1.8vw, 19px);
+  color: #8FC4FF;
+  letter-spacing: .04em;
+}
+.product-overview {
+  margin: 0;
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 2;
+  letter-spacing: .03em;
+  color: #A0AAB5;
+  text-align: left;
+}
+.product-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1080px;
+  margin: 56px auto 0;
+}
+.product-page .feature-card {
+  padding: 32px 26px;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 18px;
+  background: #141414;
+  text-align: left;
+  transition: transform .3s var(--ease), border-color .3s ease, box-shadow .3s ease;
+}
+.product-page .feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(10,132,255,.45);
+  box-shadow: 0 18px 40px rgba(0,0,0,.4), 0 0 28px rgba(10,132,255,.1);
+}
+.product-page .feature-icon {
+  margin-bottom: 20px;
+  font-size: 30px;
+  line-height: 1;
+}
+.product-page .feature-card h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  font-weight: 650;
+  color: #E8F2FF;
+}
+.product-page .feature-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #A0AAB5;
+}
+.product-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+}
+.product-page .detail-btn.primary {
+  min-width: 260px;
+  background: linear-gradient(100deg, #0A84FF, #00D2FF);
+  color: #fff;
+  box-shadow: 0 12px 36px rgba(10,132,255,.36);
+}
+.product-page .detail-btn.primary:hover {
+  box-shadow: 0 18px 48px rgba(10,132,255,.5), 0 0 22px rgba(10,132,255,.28);
+}
+.detail-btn.disabled {
+  min-width: 260px;
+  color: #6B7280;
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.1);
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .product-features { grid-template-columns: 1fr; max-width: 560px; }
+  .product-hero { text-align: left; }
+  .product-big-icon { margin-left: 0; }
+}
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
 @media (max-width: 900px) {
