@@ -3,23 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PIC Light Master - 智能图片压缩</title>
+    <title>PIC Light Master - 极简高效的 iOS 图片压缩工具</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #F2F2F7; color: #000; margin: 0; padding: 20px; text-align: center; }
-        .container { max-width: 600px; margin: 40px auto; background: #FFF; padding: 40px 20px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-        .icon { width: 100px; height: 100px; background: #0A84FF; border-radius: 22px; display: inline-flex; justify-content: center; align-items: center; color: white; font-size: 50px; margin-bottom: 20px; }
-        h1 { font-size: 28px; margin-bottom: 10px; }
-        p { color: #8E8E93; font-size: 16px; line-height: 1.6; margin-bottom: 30px; }
-        .btn { display: inline-block; background: #0A84FF; color: white; text-decoration: none; padding: 15px 40px; border-radius: 30px; font-weight: bold; font-size: 18px; transition: 0.3s; }
-        .btn:hover { background: #007AFF; }
+        :root {
+            --primary: #0A84FF;
+            --bg-color: #000000;
+            --card-bg: #1C1C1E;
+            --text-main: #FFFFFF;
+            --text-sub: #A0AAB5;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        /* 顶部 Logo 与标题 */
+        .app-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #0A84FF, #00D2FF);
+            border-radius: 28px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(10, 132, 255, 0.3);
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--text-sub);
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* 特性图文展示区 */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 20px;
+            flex: 1;
+            min-width: 260px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: var(--text-sub);
+            font-size: 15px;
+        }
+
+        /* 下载按钮 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 16px 48px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 20px;
+            transition: background 0.3s;
+            box-shadow: 0 4px 20px rgba(10, 132, 255, 0.4);
+        }
+
+        .btn:hover {
+            background: #007AFF;
+        }
+
+        .btn svg {
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            fill: currentColor;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            .subtitle { font-size: 18px; }
+            .container { padding: 60px 20px; }
+            .feature-card { min-width: 100%; }
+        }
     </style>
 </head>
 <body>
+
     <div class="container">
-        <div class="icon">⚡️</div>
+        <!-- 应用图标与标题 -->
+        <div class="app-icon">⚡️</div>
         <h1>PIC Light Master</h1>
-        <p>极简、原生、高效的 iOS 图片压缩工具。<br>无感智能压缩，让手机空间瞬间释放。</p>
-        <a href="https://apps.apple.com/app/id6826726594" class="btn">Download on App Store</a>
+        <p class="subtitle">极简 · 原生 · 高效的 iOS 图片压缩工具</p>
+
+        <!-- 特性展示区 -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🪄</div>
+                <div class="feature-title">无感智能压缩</div>
+                <div class="feature-desc">搭载端侧智能算法，极速完成图片压缩，在保持画质无损的同时，让手机空间瞬间释放。</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🍃</div>
+                <div class="feature-title">极简原生体验</div>
+                <div class="feature-desc">纯粹的 iOS 原生开发，界面极致简约，交互丝滑流畅。无任何冗余功能，回归工具本质。</div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <div class="feature-title">100% 本地处理</div>
+                <div class="feature-desc">全程离线运行，图片不上传云端。彻底杜绝隐私泄露风险，你的照片只属于你。</div>
+            </div>
+        </div>
+
+        <!-- 下载按钮 -->
+        <a href="https://apps.apple.com/app/id6826726594" class="btn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            App Store 下载
+        </a>
     </div>
+
 </body>
 </html>
